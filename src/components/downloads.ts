@@ -7,7 +7,7 @@ export const latest = 'https://github.com/Taiko2k/Tauon/releases/latest/download
 export const downloads = {
 	windows: `${latest}TauonMusicBox-windows-installer.exe`,
 	windowsPortable: `${latest}TauonMusicBox-windows.7z`,
-	mac: `${latest}Tauon-signed.dmg`,
+	mac: `${latest}Tauon.dmg`,
 	flathub: 'https://flathub.org/apps/com.github.taiko2k.tauonmb',
 };
 
