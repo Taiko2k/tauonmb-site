@@ -9,7 +9,7 @@ As well as local files, Tauon can play music from:
 
 - [**Jellyfin**](/manual/jellyfin/)
 - [**PLEX**](https://www.plex.tv/)
-- **Subsonic**-compatible servers such as [Navidrome](https://www.navidrome.org/), [Airsonic](https://airsonic.github.io/) and [Nextcloud Music](https://github.com/owncloud/music)
+- **Subsonic**-compatible servers such as [Navidrome](https://www.navidrome.org/), [Subsonic](https://www.subsonic.org/) and [Nextcloud Music](https://github.com/owncloud/music)
 - **TIDAL**
 - Another copy of **Tauon** on your network
 
@@ -19,12 +19,12 @@ Each has a tile in **Settings › Connect**. Click a tile to open its settings.
 
 <Steps>
 1. Make sure your server is set up, running and reachable from your computer.
-2. In Tauon, go to **Settings › Connect** and click the **PLEX** or **Airsonic** tile. (Airsonic covers all Subsonic-compatible servers.)
+2. In Tauon, go to **Settings › Connect** and click the **PLEX** or **Subsonic** tile. (It covers all Subsonic-compatible servers.)
 3. Fill in your account details. For PLEX, also enter the server and library names.
 4. Click **Import music to playlist**.
 </Steps>
 
-The imported playlist ("PLEX Collection" or "Airsonic Collection") holds your server's library. Keep this playlist, even if you make other playlists from it.
+The imported playlist ("PLEX Collection" or "Subsonic Collection") holds your server's library. Keep this playlist, even if you make other playlists from it.
 
 :::note
 Imported network tracks don't update automatically. To refresh, right-click the playlist tab and choose **Regenerate**.
@@ -52,7 +52,7 @@ Server options:
 
 Then use **Import albums** and **Import tracks** to import your TIDAL favourites. You can also paste a TIDAL album, playlist, mix, track or artist link into a playlist with `Ctrl` + `V`.
 
-:::note
+:::note[Arch Linux users]
 TIDAL support needs the optional `tidalapi` Python package.
 :::
 

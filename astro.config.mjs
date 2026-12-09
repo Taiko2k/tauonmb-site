@@ -31,7 +31,7 @@ export default defineConfig({
 					tag: 'link',
 					attrs: {
 						rel: 'stylesheet',
-						href: 'https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Martian+Mono:wght@300;400&display=swap',
+						href: 'https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap',
 					},
 				},
 				// Link preview image; Starlight already sets twitter:card to summary_large_image.
@@ -98,7 +98,8 @@ export default defineConfig({
 					{
 						label: 'Network Sources',
 						items: [
-							{ label: 'PLEX/Subsonic/TIDAL/Tauon', slug: 'manual/network-sources' },
+							{ label: 'Plex', slug: 'manual/network-sources' },
+							{ label: 'Subsonic / Navidrome', link: '/manual/network-sources/#plex-and-subsonic-servers' },
 							{ label: 'Jellyfin', slug: 'manual/jellyfin' },
 						],
 					},

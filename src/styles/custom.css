@@ -43,8 +43,8 @@
 	--sl-color-hairline-light: #1c1c1e;
 	--sl-color-hairline-shade: #1c1c1e;
 
-	--sl-font: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-	--sl-font-mono: 'Martian Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+	--sl-font: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+	--sl-font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
 	--sl-sidebar-width: 15rem;
 	--sl-shadow-sm: none;
@@ -83,7 +83,7 @@ body {
 	pointer-events: none;
 }
 /* Quieter on docs pages, where it only frames the header. */
-:root:not(:has(.tauon-home)) .page::before {
+.page::before {
 	height: 900px;
 	opacity: 0.55;
 }
@@ -114,7 +114,7 @@ header.header {
 /* On phones the header and sidebar menu stay fixed over the page, so they
    need a solid ground. */
 @media (max-width: 50rem) {
-	:root:not(:has(.tauon-home)) header.header,
+	header.header,
 	#starlight__sidebar.sidebar-pane {
 		background: var(--sl-color-black) !important;
 	}
@@ -172,7 +172,7 @@ header.header {
 		padding-inline-start: 0;
 	}
 	/* Docs content sits against the sidebar rather than centred. */
-	:root:not(:has(.tauon-home)) .content-panel .sl-container {
+	.content-panel .sl-container {
 		margin-inline: 0;
 	}
 }
@@ -201,7 +201,7 @@ header.header {
 .sidebar-content span.group-label {
 	font-family: var(--sl-font-mono);
 	font-size: 0.625rem;
-	font-weight: 300;
+	font-weight: 400;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
 	color: var(--sl-color-gray-4);
@@ -213,7 +213,7 @@ header.header {
 
 .sidebar-content a {
 	font-size: 0.9rem;
-	font-weight: 300;
+	font-weight: 400;
 	line-height: 1.45;
 	padding-block: 0.25rem;
 	padding-inline-start: 0.85rem;
@@ -229,7 +229,7 @@ header.header {
 .sidebar-content a[aria-current='page']:hover {
 	color: var(--sl-color-white);
 	background: transparent;
-	font-weight: 400;
+	font-weight: 500;
 	border-inline-start-color: var(--sl-color-gray-1);
 }
 
@@ -237,14 +237,14 @@ header.header {
 .content-panel + .content-panel {
 	border-top: none;
 }
-:root:not(:has(.tauon-home)) .content-panel {
+.content-panel {
 	padding-block: 1.5rem;
 }
 .content-panel h1#_top {
 	font-family: var(--sl-font);
 	font-size: clamp(2rem, 4vw, 2.75rem);
-	font-weight: 200;
-	letter-spacing: -0.03em;
+	font-weight: 500;
+	letter-spacing: -0.02em;
 	line-height: 1.1;
 	color: var(--sl-color-white);
 }
@@ -252,7 +252,7 @@ header.header {
 /* --- Prose ------------------------------------------------------------------- */
 .sl-markdown-content {
 	font-size: 1rem;
-	font-weight: 300;
+	font-weight: 400;
 	line-height: 1.7;
 	color: var(--sl-color-gray-2);
 }
@@ -278,17 +278,17 @@ header.header {
 }
 .sl-markdown-content h2 {
 	font-size: 1.6rem;
-	font-weight: 300;
+	font-weight: 500;
 	letter-spacing: -0.02em;
 }
 .sl-markdown-content h3 {
 	font-size: 1.15rem;
-	font-weight: 400;
+	font-weight: 500;
 	color: var(--sl-color-gray-1);
 }
 .sl-markdown-content h4 {
 	font-size: 1rem;
-	font-weight: 500;
+	font-weight: 600;
 	color: var(--sl-color-gray-1);
 }
 
@@ -330,14 +330,14 @@ header.header {
 .sl-markdown-content thead th {
 	font-family: var(--sl-font-mono);
 	font-size: 0.625rem;
-	font-weight: 300;
+	font-weight: 400;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	color: var(--sl-color-gray-4);
 }
 .sl-markdown-content td:first-child {
 	color: var(--sl-color-gray-1);
-	font-weight: 400;
+	font-weight: 500;
 	vertical-align: top;
 }
 .sl-markdown-content td {
@@ -348,7 +348,7 @@ header.header {
 .sl-markdown-content code:not(:where(.expressive-code *)) {
 	font-family: var(--sl-font-mono);
 	font-size: 0.78em;
-	font-weight: 300;
+	font-weight: 400;
 	background: var(--sl-color-gray-7);
 	border: 1px solid var(--sl-color-hairline);
 	border-radius: 4px;
@@ -358,7 +358,7 @@ header.header {
 .sl-markdown-content kbd {
 	font-family: var(--sl-font-mono);
 	font-size: 0.72rem;
-	font-weight: 300;
+	font-weight: 400;
 	border: 1px solid var(--sl-color-gray-5);
 	border-radius: 4px;
 	background: var(--sl-color-gray-7);
@@ -371,7 +371,7 @@ header.header {
 :root {
 	--ec-brdRad: 6px;
 	--ec-brdCol: #1c1c1e;
-	--ec-codeFontFml: 'Martian Mono', ui-monospace, monospace;
+	--ec-codeFontFml: 'Geist Mono', ui-monospace, monospace;
 	--ec-codeFontSize: 0.8rem;
 	--ec-frm-edBg: #141415;
 	--ec-frm-trmBg: #141415;
@@ -399,7 +399,7 @@ header.header {
 .sl-markdown-content .starlight-aside__title {
 	font-family: var(--sl-font-mono);
 	font-size: 0.625rem;
-	font-weight: 300;
+	font-weight: 400;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
 	color: var(--sl-color-gray-3);
@@ -423,7 +423,7 @@ header.header {
 }
 .sl-steps > li::before {
 	font-family: var(--sl-font-mono);
-	font-weight: 300;
+	font-weight: 400;
 	font-size: 0.7rem;
 	background: var(--sl-color-gray-7);
 	border: 1px solid var(--sl-color-gray-5);
@@ -462,331 +462,11 @@ header.header {
 	border-radius: 6px;
 	background: transparent;
 	box-shadow: none;
-	font-weight: 300;
+	font-weight: 400;
 }
 .pagination-links a:hover {
 	border-color: var(--tauon-underline);
 }
 .pagination-links a span {
 	color: var(--sl-color-gray-3);
-}
-
-/* =========================================================================
-   Home page
-   ========================================================================= */
-
-/* The home page draws its own hero: hide the generated page title, let the
-   header float over the sky, and give the markup the full width. */
-:root:has(.tauon-home) main > .content-panel:first-child {
-	display: none;
-}
-:root:has(.tauon-home) header.header {
-	border-bottom: none;
-	position: absolute;
-	inset: 0 0 auto 0;
-	z-index: 2;
-	padding-inline: 1.25rem;
-}
-/* There's no sidebar menu on the home page, so keep the links on phones. */
-@media (max-width: 50rem) {
-	:root:has(.tauon-home) .right-group {
-		display: flex;
-	}
-	:root:has(.tauon-home) .tauon-nav .wide-only {
-		display: none;
-	}
-}
-/* On wider screens the header shares the page column's edges. */
-@media (min-width: 50rem) {
-	:root:has(.tauon-home) header.header {
-		height: 5.5rem;
-		padding-inline: max(2.5rem, calc((100% - var(--tauon-column)) / 2));
-	}
-	:root:has(.tauon-home) .site-title img {
-		height: 1.5rem;
-	}
-	:root:has(.tauon-home) header .tauon-nav {
-		gap: 2.25rem;
-	}
-	:root:has(.tauon-home) header .tauon-nav a {
-		font-size: 1rem;
-		color: #a6a6aa;
-	}
-	:root:has(.tauon-home) header .tauon-nav a:hover {
-		color: #ffffff;
-	}
-}
-:root:has(.tauon-home) .content-panel {
-	padding: 0;
-}
-/* The home page has its own footer. */
-:root:has(.tauon-home) main {
-	padding-bottom: 0;
-}
-:root:has(.tauon-home) .sl-container > footer {
-	display: none;
-}
-:root:has(.tauon-home) .sl-container {
-	max-width: none;
-	margin: 0;
-}
-
-.tauon-home {
-	position: relative;
-	color: #e6e6e6;
-	font-family: var(--sl-font);
-}
-
-/* One column for everything, inside 2.5rem gutters. */
-:root {
-	--tauon-column: 60rem;
-}
-.tauon-wrap,
-.tauon-hero {
-	max-width: calc(var(--tauon-column) + 5rem);
-	margin-inline: auto;
-	padding-inline: 2.5rem;
-	box-sizing: border-box;
-}
-
-/* The galaxy band runs on behind the top of the hero screenshot. */
-.tauon-sky {
-	position: absolute;
-	inset: 0 0 auto 0;
-	z-index: -1;
-	width: 100%;
-	height: 940px;
-	object-fit: cover;
-	object-position: 50% 30%;
-	pointer-events: none;
-	-webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
-	mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
-}
-
-.tauon-hero {
-	padding-top: clamp(10rem, 27vh, 16rem);
-}
-.tauon-title {
-	margin: 0;
-	max-width: 48.75rem;
-	font-size: clamp(2.75rem, 6.5vw, 5rem);
-	font-weight: 200;
-	line-height: 1.02;
-	letter-spacing: -0.04em;
-	color: #f2f2f2;
-}
-.tauon-cta {
-	margin-top: 3rem;
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.75rem 2rem;
-}
-.tauon-home .tauon-button {
-	display: inline-block;
-	padding: 0.8125rem 1.5rem;
-	background: #e6e6e6;
-	color: #0d0d0e;
-	border-radius: 6px;
-	font-size: 0.9375rem;
-	font-weight: 500;
-	text-decoration: none;
-}
-.tauon-home .tauon-button:hover {
-	background: #ffffff;
-	color: #0d0d0e;
-}
-.tauon-home .tauon-meta-link {
-	color: #b8b8bc;
-	text-decoration: none;
-	border-bottom: 1px solid #4a4a4e;
-	padding-bottom: 2px;
-}
-.tauon-home .tauon-meta-link:hover {
-	color: #ffffff;
-	border-bottom-color: #9a9a9e;
-}
-.tauon-meta,
-.tauon-formats,
-.tauon-label,
-.tauon-footer {
-	font-family: var(--sl-font-mono);
-	font-size: 0.75rem;
-	font-weight: 300;
-	letter-spacing: 0.08em;
-	color: #7a7a7e;
-}
-
-/* Hero screenshot in a frosted frame. */
-.tauon-shot {
-	margin-top: 5rem;
-}
-.tauon-frame {
-	padding: 10px;
-	border-radius: 22px;
-	background: rgba(255, 255, 255, 0.04);
-	border: 1px solid rgba(255, 255, 255, 0.09);
-	backdrop-filter: blur(20px);
-}
-.tauon-frame img {
-	display: block;
-	width: 100%;
-	height: auto;
-	border-radius: 14px;
-}
-
-/* Feature grid with line icons, three across on wide screens. */
-.tauon-features {
-	margin-top: 8rem;
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
-	gap: 0 3rem;
-}
-.tauon-feature {
-	padding: 2.5rem 1.5rem 2.5rem 0;
-	border-top: 1px solid #1c1c1e;
-}
-.tauon-feature svg {
-	display: block;
-	width: 26px;
-	height: 26px;
-	margin-bottom: 1.5rem;
-	fill: none;
-	stroke: #b8b8bc;
-	stroke-width: 1.25;
-	stroke-linecap: round;
-	stroke-linejoin: round;
-}
-.tauon-feature h3 {
-	margin: 0 0 0.625rem;
-	font-size: 1.3125rem;
-	font-weight: 400;
-	color: #f2f2f2;
-}
-.tauon-feature p {
-	margin: 0;
-	color: #a2a2a6;
-	font-size: 1.0625rem;
-	font-weight: 300;
-	line-height: 1.6;
-}
-
-.tauon-formats {
-	margin-top: 2.5rem;
-	text-align: center;
-}
-
-/* Gallery: large screenshots with a caption beside each, alternating sides. */
-.tauon-gallery {
-	margin-top: 8rem;
-	display: flex;
-	flex-direction: column;
-	gap: 8rem;
-}
-.tauon-gallery figure {
-	margin: 0;
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 2rem 3.5rem;
-}
-.tauon-gallery figure.tauon-flip {
-	flex-direction: row-reverse;
-}
-.tauon-gallery img {
-	flex: 7 1 35rem;
-	min-width: 0;
-	display: block;
-	height: auto;
-	border: 1px solid #222224;
-}
-.tauon-gallery figcaption {
-	flex: 3 1 15rem;
-}
-.tauon-gallery .tauon-label {
-	display: block;
-	margin-bottom: 1.125rem;
-}
-.tauon-gallery h3 {
-	margin: 0 0 0.75rem;
-	font-size: 1.625rem;
-	font-weight: 200;
-	letter-spacing: -0.02em;
-	color: #f2f2f2;
-}
-.tauon-gallery p {
-	margin: 0;
-	color: #a2a2a6;
-	font-size: 1.0625rem;
-	font-weight: 300;
-	line-height: 1.6;
-}
-
-.tauon-support {
-	margin-top: 8rem;
-	padding-block: 2.5rem;
-	border-top: 1px solid #1c1c1e;
-	border-bottom: 1px solid #1c1c1e;
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	align-items: baseline;
-	gap: 1.25rem;
-}
-.tauon-support p {
-	margin: 0;
-	font-size: 2rem;
-	line-height: 1.25;
-	font-weight: 200;
-	letter-spacing: -0.02em;
-	color: #f2f2f2;
-}
-.tauon-home .tauon-support a {
-	font-size: 1rem;
-	font-weight: 300;
-	color: #e6e6e6;
-	text-decoration: none;
-	border-bottom: 1px solid #4a4a4e;
-	padding-bottom: 3px;
-}
-.tauon-home .tauon-support a:hover {
-	color: #ffffff;
-	border-bottom-color: #9a9a9e;
-}
-
-.tauon-footer {
-	margin-top: 4rem;
-	padding-block: 2rem 3rem;
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	gap: 0.75rem;
-	color: #5e5e62;
-}
-
-@media (max-width: 50rem) {
-	.tauon-wrap,
-	.tauon-hero {
-		padding-inline: 1.25rem;
-	}
-	.tauon-sky {
-		height: 640px;
-	}
-	.tauon-cta {
-		margin-top: 2.5rem;
-	}
-	.tauon-shot {
-		margin-top: 3.5rem;
-	}
-	.tauon-features,
-	.tauon-gallery,
-	.tauon-support {
-		margin-top: 5rem;
-	}
-	.tauon-gallery {
-		gap: 5rem;
-	}
-	.tauon-support p {
-		font-size: 1.625rem;
-	}
 }

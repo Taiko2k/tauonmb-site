@@ -1,0 +1,359 @@
+---
+/* Home page: a one-page index. It is standalone (no Starlight chrome) but
+   shares the docs' palette, sky and type, and fits the pitch, downloads,
+   screenshots and the whole manual into roughly one screen. */
+import { getImage } from 'astro:assets';
+import logo from '../assets/tauon.svg';
+import blur from '../assets/blur.png';
+import milk from '../assets/main-screen.jpg';
+import gallery from '../assets/cgal.png';
+import glossy from '../assets/theme-glossy.webp';
+import { downloads } from '../components/downloads';
+
+// The main shot (public/images/rose.png) is served as is. The rest sit in a
+// row along the bottom, sized for about a quarter of the page width at 2x.
+const shots = await Promise.all(
+	[
+		{ label: 'Translucent', alt: 'Tauon with a translucent background showing a playlist and album art', src: blur },
+		{ label: 'MilkDrop', alt: 'The MilkDrop visualiser beside the playlist and track details', src: milk },
+		{ label: 'Themes', alt: 'Tauon in a glossy blue theme, with large album art beside the playlist', src: glossy },
+		{ label: 'Gallery', alt: 'The album gallery', src: gallery },
+	].map(async (s) => ({ ...s, img: await getImage({ src: s.src, width: 720, format: 'webp' }) })),
+);
+
+const manual = [
+	{ group: 'Start', links: [
+		['Getting started', 'overview'], ['Installing', 'installing'], ['FAQ', 'faq'],
+		['iOS companion', 'tauon-for-ios'], ['Tips and tricks', 'tips-tricks'],
+	] },
+	{ group: 'Interface', links: [
+		['Main window', 'interface'], ['Layouts', 'layouts'], ['Settings', 'settings'], ['Artist list', 'artist-list'],
+		['Gallery', 'gallery'], ['Folder navigator', 'folder-navigator'], ['Mini mode', 'mini-mode'],
+	] },
+	{ group: 'Library', links: [
+		['Search', 'search'], ['Playlist folders', 'playlist-folders'], ['Queue', 'queue'], ['Smart playlists', 'generators'],
+		['Tag editor', 'tag-editor'], ['Export and import', 'playlist-export'], ['Folder management', 'folder-management'],
+	] },
+	{ group: 'Listening', links: [
+		['Lyrics', 'lyrics'], ['Synced lyrics editor', 'lyrics-editor'], ['MilkDrop', 'milkdrop'], ['Internet radio', 'radio'],
+		['Scrobbling', 'scrobbling'], ['Chromecast', 'chromecast'], ['Discord status', 'discord'],
+	] },
+	{ group: 'Sources', links: [
+		['Plex', 'network-sources', 'plex-and-subsonic-servers'],
+		['Subsonic / Navidrome', 'network-sources', 'plex-and-subsonic-servers'], ['Jellyfin', 'jellyfin'],
+		['Download importing', 'download-importing'], ['Transcoding and sync', 'transcoding'],
+	] },
+	{ group: 'Reference', links: [
+		['Keyboard shortcuts', 'keyboard-shortcuts'], ['Menu functions', 'menu-functions'], ['Gamepad', 'gamepad-mappings'],
+		['Remote control', 'remote-control'], ['Command line', 'command-line'], ['Themes', 'themes'], ['App data', 'app-data'],
+	] },
+];
+
+const title = 'Tauon - Your music player from another galaxy';
+const description = 'A fast, playlist-first music player for the music you own. For Linux, Windows and macOS.';
+const canonical = new URL('/', Astro.site).href;
+
+const platforms = [
+	{ os: 'linux', name: 'Linux', meta: 'Flathub', href: downloads.flathub },
+	{ os: 'windows', name: 'Windows 10+', meta: '64-bit', href: downloads.windows },
+	{ os: 'mac', name: 'macOS 15+', meta: 'Apple Silicon', href: downloads.mac },
+];
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>{title}</title>
+	<meta name="description" content={description} />
+	<link rel="canonical" href={canonical} />
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="Tauon" />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
+	<meta property="og:url" content={canonical} />
+	<meta property="og:image" content="https://tauonmusicbox.rocks/images/og-image.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="The Tauon logo above the player window, showing a playlist and an album gallery" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content="https://tauonmusicbox.rocks/images/og-image.png" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400&display=swap" />
+</head>
+<body>
+	<img class="sky" src="/images/milkyway.svg" alt="" aria-hidden="true" />
+
+	<div class="wrap">
+		<header class="top">
+			<a class="brand" href="/"><img src={logo.src} alt="Tauon" width="102" height="22" /></a>
+			<nav aria-label="Site">
+				<a href="/manual/overview/">Manual</a>
+				<a href="#download">Download</a>
+				<a href="https://github.com/Taiko2k/Tauon">GitHub</a>
+				<a href="https://discord.gg/v4EmhES">Discord</a>
+				<a href="https://github.com/sponsors/Taiko2k">Sponsor</a>
+			</nav>
+		</header>
+
+		<main>
+			<section class="hero">
+				<div class="pitch">
+					<h1>Tauon is a fast, playlist-first music player for the music you own.</h1>
+					<p>Smart playlists, synced lyrics, a tag editor, custom layouts and MilkDrop. Plays FLAC, Opus, WavPack, APE, DSD and CUE, gapless. Fully open source.</p>
+
+					<div class="dl" id="download">
+						{platforms.map((p, i) => (
+							<a class:list={['btn', { primary: i === 0 }]} href={p.href} data-os={p.os}>
+								<span class="name">{p.name}</span>
+								<span class="mono meta">{p.meta}</span>
+							</a>
+						))}
+					</div>
+					<a class="more" href="/manual/installing/">Portable builds, AppImage, older versions →</a>
+				</div>
+
+				<figure class="stage">
+					<img
+						src="/images/rose.png"
+						alt="Tauon playing an album, with a MilkDrop visualisation beside the playlist"
+						width="1046"
+						height="524"
+						fetchpriority="high"
+					/>
+				</figure>
+			</section>
+
+			<section class="shots" aria-label="Screenshots">
+				{shots.map((s) => (
+					<figure class="shot">
+						<img src={s.img.src} alt={s.alt} width={s.img.attributes.width} height={s.img.attributes.height} loading="lazy" />
+						<figcaption class="mono">{s.label}</figcaption>
+					</figure>
+				))}
+			</section>
+
+			<nav class="manual" aria-label="Manual">
+				{manual.map((col) => (
+					<div>
+						<h2 class="mono">{col.group}</h2>
+						<ul>
+							{col.links.map(([label, slug, section]) => (
+								<li><a href={`/manual/${slug}/${section ? `#${section}` : ''}`}>{label}</a></li>
+							))}
+						</ul>
+					</div>
+				))}
+			</nav>
+		</main>
+
+		<footer class="foot mono">
+			<span>FLAC · Opus · Vorbis · MP3 · AAC · ALAC · WavPack · APE · TTA · DSD · CUE · MOD · SPC</span>
+			<span>Fully open source · GPLv3</span>
+		</footer>
+	</div>
+
+	<script>
+		import { detectOs } from '../components/downloads';
+
+		// Put the visitor's own platform first and make it the primary button.
+		const os = detectOs();
+		const buttons = document.querySelectorAll<HTMLAnchorElement>('.dl .btn');
+		const mine = [...buttons].find((b) => b.dataset.os === os);
+		if (mine) {
+			buttons.forEach((b) => b.classList.toggle('primary', b === mine));
+			mine.parentElement?.prepend(mine);
+		}
+	</script>
+</body>
+</html>
+
+<style is:global>
+	/* Palette from the current site's "Milky Way" theme. */
+	:root {
+		--ground: #0d0d0e;
+		--surface: #141415;
+		--hairline: #1c1c1e;
+		--rule: #2a2a2c;
+		--faint: #85858a;
+		--muted: #9a9a9e;
+		--body: #b8b8bc;
+		--strong: #e6e6e6;
+		--bright: #f2f2f2;
+		--sans: 'Geist', system-ui, -apple-system, sans-serif;
+		--mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+		color-scheme: dark;
+	}
+	* { box-sizing: border-box; }
+	html, body { margin: 0; background: var(--ground); }
+	body {
+		position: relative;
+		isolation: isolate;
+		min-height: 100vh;
+		font-family: var(--sans);
+		color: var(--body);
+		-webkit-font-smoothing: antialiased;
+	}
+	::selection { background: var(--rule); color: var(--bright); }
+	a { color: var(--strong); text-decoration: none; }
+	a:hover { color: #fff; }
+	:focus-visible { outline: 1px solid var(--body); outline-offset: 3px; }
+
+	.sky {
+		position: absolute;
+		inset: 0 0 auto 0;
+		z-index: -1;
+		width: 100%;
+		height: 760px;
+		object-fit: cover;
+		object-position: 50% 30%;
+		opacity: 0.7;
+		pointer-events: none;
+		mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+	}
+
+	.wrap { max-width: 80rem; margin: 0 auto; padding: 0 2rem 2.5rem; }
+	.mono {
+		font-family: var(--mono);
+		font-size: 0.6875rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	/* Header */
+	.top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.625rem 1.5rem;
+		padding: 1.25rem 0;
+		border-bottom: 1px solid var(--hairline);
+	}
+	.brand img { display: block; height: 22px; width: auto; }
+	.top nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.8125rem; }
+	.top nav a { color: var(--body); }
+	.top nav a:hover { color: var(--bright); }
+
+	/* Hero: pitch and downloads beside the main screenshot */
+	.hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+		gap: 2rem;
+		padding: 2rem 0;
+		border-bottom: 1px solid var(--hairline);
+	}
+	.pitch { display: flex; flex-direction: column; gap: 1.5rem; }
+	.pitch h1 {
+		margin: 0;
+		font-size: 1.75rem;
+		line-height: 1.25;
+		font-weight: 500;
+		letter-spacing: -0.015em;
+		color: var(--bright);
+		text-wrap: balance;
+	}
+	.pitch p { margin: 0; font-size: 0.875rem; line-height: 1.6; color: var(--muted); }
+
+	.dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+	.btn {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		padding: 0.75rem 0.875rem;
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: rgba(13, 13, 14, 0.6);
+		transition: border-color 0.15s, background 0.15s;
+	}
+	.btn:hover { border-color: #4a4a4e; background: var(--surface); }
+	.btn .name { font-weight: 600; font-size: 0.875rem; color: var(--bright); }
+	.btn .meta { color: var(--faint); }
+	.btn.primary { background: var(--strong); border-color: var(--strong); }
+	.btn.primary:hover { background: #fff; border-color: #fff; }
+	.btn.primary .name { color: var(--ground); }
+	.btn.primary .meta { color: #55555a; }
+	.more { font-size: 0.8125rem; color: var(--muted); }
+
+	.stage {
+		margin: 0;
+		align-self: start;
+		border-radius: 8px;
+		overflow: hidden;
+		border: 1px solid var(--rule);
+		background: var(--surface);
+	}
+	.stage img { display: block; width: 100%; height: auto; }
+
+	/* The other screenshots, in a row */
+	.shots {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1rem;
+		padding: 1.5rem 0;
+		border-bottom: 1px solid var(--hairline);
+	}
+	.shot { margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+	.shot img {
+		display: block;
+		width: 100%;
+		height: auto;
+		/* Most of these shots are 28:15, so they show whole; the translucent one
+		   is a little wider and loses a sliver on the right. */
+		aspect-ratio: 28 / 15;
+		object-fit: cover;
+		object-position: top left;
+		border-radius: 4px;
+		border: 1px solid var(--hairline);
+	}
+	.shot figcaption { color: var(--faint); }
+
+	/* The whole manual, one click away */
+	.manual {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: 1.5rem;
+		padding-top: 1.75rem;
+	}
+	.manual h2 {
+		margin: 0 0 0.5rem;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid var(--hairline);
+		font-weight: 400;
+		color: var(--faint);
+	}
+	.manual ul { list-style: none; margin: 0; padding: 0; }
+	.manual a { display: block; font-size: 0.8125rem; line-height: 1.85; color: var(--muted); }
+	.manual a:hover { color: var(--bright); }
+
+	.foot {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.75rem 2rem;
+		margin-top: 2.5rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--hairline);
+		color: var(--faint);
+	}
+
+	/* Tablet */
+	@media (max-width: 64rem) {
+		.hero { grid-template-columns: 1fr; }
+		.stage { order: -1; }
+		.shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.manual { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; }
+	}
+	/* Phone */
+	@media (max-width: 40rem) {
+		.wrap { padding: 0 1.25rem 2rem; }
+		.top nav { margin-left: 0; width: 100%; }
+		.dl { grid-template-columns: 1fr; }
+		.manual { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		* { transition: none !important; }
+	}
+</style>
