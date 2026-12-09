@@ -15,27 +15,41 @@ As well as local files, Tauon can play music from:
 
 Each has a tile in **Settings › Connect**. Click a tile to open its settings.
 
+## Adding music from a server
+
+Once a server is set up, open the main menu (the record icon in the top-left corner), choose **Add Folder…**, then **Remote server**. Pick a server, then choose what to add:
+
+- **Everything**: the whole library
+- **Pick library…**: one of the server's libraries
+- **Pick playlist…**: one of the server's playlists
+- **Favourite tracks** or **Favourite albums**
+
+The music goes into the current playlist if it's empty, otherwise into a new one. Each server's settings also have an **Add music…** button that opens the same choices.
+
+These playlists are [smart playlists](/manual/generators/) that fetch from the server. To pick up changes made on the server, right-click the playlist's tab and choose **Regenerate**. Server playlists are also refreshed each time Tauon starts. Turn this off with **Refresh at Startup** in the tab menu.
+
+### Playlists and favourites sync
+
+Playlists picked from a server stay linked to it. Edits you make in Tauon are sent to the server, and changes on the server are merged in when the playlist refreshes. To keep your edits local, turn off **Send Edits to Server** in the tab menu.
+
+To copy one of your own playlists to a server, right-click its tab and choose **Upload to Server**. Only tracks from that server are uploaded.
+
+Loves and ratings sync both ways too.
+
 ## PLEX and Subsonic servers
 
 <Steps>
 1. Make sure your server is set up, running and reachable from your computer.
 2. In Tauon, go to **Settings › Connect** and click the **PLEX** or **Subsonic** tile. (It covers all Subsonic-compatible servers.)
-3. Fill in your account details. For PLEX, also enter the server and library names.
-4. Click **Import music to playlist**.
+3. Fill in your account details. For PLEX, also enter the server name.
+4. Click **Test connectivity** to check that Tauon can connect, then **Add music…**.
 </Steps>
-
-The imported playlist ("PLEX Collection" or "Subsonic Collection") holds your server's library. Keep this playlist, even if you make other playlists from it.
-
-:::note
-Imported network tracks don't update automatically. To refresh, right-click the playlist tab and choose **Regenerate**.
-
-Server-side playlists aren't imported.
-:::
 
 Server options:
 
 - **Use plain text authentication** (Subsonic): needed for Nextcloud Music.
 - **Allow local scrobbling**: turn off if your server already [scrobbles](/manual/scrobbling/) your plays, to avoid double scrobbles.
+- **Stream format**: **Original** plays files as they are. Choose a format to have the server convert tracks, then a **Stream bitrate**. Useful on slow connections.
 
 :::caution[Limitations]
 - Only one server of each type is supported.
@@ -50,7 +64,7 @@ Server options:
 3. Back in Tauon, click **Paste redirect URL**.
 </Steps>
 
-Then use **Import albums** and **Import tracks** to import your TIDAL favourites. You can also paste a TIDAL album, playlist, mix, track or artist link into a playlist with `Ctrl` + `V`.
+Then click **Add music…** to add your TIDAL playlists or favourites. You can also paste a TIDAL album, playlist, mix, track or artist link into a playlist with `Ctrl` + `V`.
 
 :::note[Arch Linux users]
 TIDAL support needs the optional `tidalapi` Python package.
@@ -71,7 +85,7 @@ You can keep compressed copies of network tracks for offline use. [Transcode](/m
 
 ## Another Tauon on your network
 
-The **Tauon** tile lets you import playlists from another computer running Tauon, and stream music from it.
+The **Tauon** tile lets you add playlists from another computer running Tauon, and stream music from it.
 
 :::caution[Security]
 This connection is not authenticated or encrypted. Only use it on a trusted home network, and never expose the port to the internet.
@@ -81,7 +95,7 @@ This connection is not authenticated or encrypted. Only use it on a trusted home
 1. On the computer with the music, go to **Settings › Connect › Sharing** and turn on **Enable remote control**, then restart Tauon.
 2. Find that computer's IP address. On Linux, `ip a` shows it.
 3. On the other computer, click the **Tauon** tile and enter the IP address (just the address, no `http://` or port).
-4. Enter the name of a playlist on the first computer and click **Get playlist**.
+4. Click **Add music…** and pick a playlist from the first computer.
 </Steps>
 
 This is read-only: you can play the music, but not manage the other computer's collection.

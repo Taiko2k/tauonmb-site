@@ -33,6 +33,7 @@ To re-read lyrics from your files, right-click the track and choose **Meta… �
 | **Search for Lyrics** | Looks up lyrics online |
 | **Show Lyrics** | Shows lyrics in the side panel instead of the track details whenever lyrics are available |
 | **Prefer Synced Lyrics** | When a track has both kinds, shows the synced lyrics |
+| **Word Sync…** | How synced lyrics are highlighted. See [Word-synced lyrics](#word-synced-lyrics). |
 | **Lyrics Editor** | Opens the [Synced Lyrics Editor](/manual/lyrics-editor/) |
 | **Misc…** | Substitute Search, Paste, Copy, and Clear options |
 
@@ -56,3 +57,21 @@ Synced lyrics use the LRC format. Each line starts with a timestamp in the form 
 [00:34.00]Meet me at the midnight arcade
 [00:40.30]Where the pixels never fade
 ```
+
+## Word-synced lyrics
+
+Some synced lyrics also have a timestamp for each word, written in angle brackets (known as enhanced LRC):
+
+```text
+[00:34.00]<00:34.00>Meet <00:34.40>me <00:34.70>at <00:35.00>the <00:35.20>midnight <00:36.10>arcade
+```
+
+When searching LRCLIB, Tauon prefers word-synced lyrics if they're available.
+
+Choose how lyrics are highlighted from **Word Sync…** in the lyrics menu:
+
+- **By Line** highlights the whole line.
+- **Word Step** highlights each word as it's sung.
+- **Word Sweep** fills in each word smoothly as it's sung.
+
+Turn on **Estimate When Missing** to highlight word by word even when lyrics only have line timestamps. Tauon spreads the words across each line.

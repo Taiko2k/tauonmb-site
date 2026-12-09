@@ -75,7 +75,9 @@ For a quick fix that only changes Tauon's database, not your files, right-click 
 
 ## Audiophile stuff
 
-To get sample rates forwarded to your DAC, turn on **Avoid resampling** in **Settings › Audio › Output**. You will also need to enable dynamic samplerates in your Pipewire configuration, see [here](https://wiki.archlinux.org/title/PipeWire#Changing_the_allowed_sample_rate(s)) on how to do that.
+These are in **Settings › Audio › Output**:
 
-The downside of enabling **Avoid resampling** is that fades will no longer occur between tracks of differing sample rates.
-
+- **Target bit-perfect** sends tracks to your DAC unchanged. It turns off everything that alters the sound: volume, ReplayGain, EQ, crossfeed, speed and crossfades. Volume stays at 100%, so set the level on your DAC or amp.
+- **Disable volume control** keeps Tauon's volume at 100% without the rest of bit-perfect mode, for when your DAC or amp handles volume.
+- **Avoid resampling** forwards each track's sample rate to your DAC. You'll also need to allow dynamic sample rates in your PipeWire configuration, see [here](https://wiki.archlinux.org/title/PipeWire#Changing_the_allowed_sample_rate(s)) on how to do that. The downside is that fades no longer happen between tracks of differing sample rates.
+- **Headphone crossfeed (bs2b)** blends a little of each channel into the other, which makes hard-panned stereo less tiring on headphones. Choose how strong it is with **Crossfeed preset**.

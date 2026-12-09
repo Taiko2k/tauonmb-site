@@ -60,6 +60,7 @@ Fingerprints and track lengths are sent to AcoustID and MusicBrainz. Your audio 
 
 ## Tools menu
 
+- **Analyse ReplayGain** measures the loudness of every open file and stages ReplayGain track and album tags. Click **Write tags** to save them. If the files come from more than one album, Tauon asks whether to treat them as one album or only add track gain. Needs FFmpeg.
 - **Upgrade ID3 tags to v2.4** converts older MP3 tags to ID3v2.4, which properly supports multiple values and full dates. Some older devices only read ID3v2.3, so this is never done automatically.
 - **Fix Mojibake** repairs garbled text caused by tags saved in the wrong text encoding, for example Japanese text that displays as random accented characters. Check the result before writing.
 - **Automatically split slashes** treats ` / ` typed between words as a separator between values. `AC/DC` without spaces stays as one value.

@@ -15,6 +15,17 @@ To open Tauon's data folder, go to **Settings › System › Files** and click *
 | Windows | `C:\Users\<user>\AppData\Local\TauonMusicBox` |
 | Portable | `user-data`, next to the program |
 
+### Config and state on Linux
+
+Installed Linux builds, including the Flatpak, keep two files in a separate config folder: `tauon.conf` and `input.txt`. Window state and logs go in a state folder. Everything else stays in the data folder.
+
+| | Linux | Flatpak |
+| --- | --- | --- |
+| Config | `~/.config/TauonMusicBox` | `~/.var/app/com.github.taiko2k.tauonmb/config/TauonMusicBox` |
+| State | `~/.local/state/TauonMusicBox` | `~/.var/app/com.github.taiko2k.tauonmb/.local/state/TauonMusicBox` |
+
+**Open config file** and **Open keymap file**, next to **Open data folder** in Settings, open these files directly. On other platforms, and in portable installs, everything is in the data folder.
+
 ## What's in it
 
 | File or folder | Contains |
@@ -22,8 +33,8 @@ To open Tauon's data folder, go to **Settings › System › Files** and click *
 | `state.p` | Your playlists, the track database and most settings |
 | `star.p` | Play counts, loves and track ratings, kept separately from the main database |
 | `album-star.p` | Album ratings |
-| `tauon.conf` | Settings, including advanced options not in the Settings window |
-| `input.txt` | [Keyboard shortcuts](/manual/keyboard-shortcuts/#customising-shortcuts) |
+| `tauon.conf` | Settings, including advanced options not in the Settings window (in the config folder on Linux) |
+| `input.txt` | [Keyboard shortcuts](/manual/keyboard-shortcuts/#customising-shortcuts) (in the config folder on Linux) |
 | `custom_layouts.json` | Your [custom layouts](/manual/layouts/#custom-layouts) |
 | `theme/` | Your [themes](/manual/themes/) |
 | `artist-pictures/` | Artist pictures |
@@ -32,7 +43,7 @@ To open Tauon's data folder, go to **Settings › System › Files** and click *
 Files ending in `.backup` are automatic backup copies.
 
 :::tip
-To back up Tauon or move it to a new computer, copy the whole data folder. If you only want to keep play counts, loves and ratings, copy `star.p` and `album-star.p`.
+To back up Tauon or move it to a new computer, copy the whole data folder, plus the config folder on Linux. If you only want to keep play counts, loves and ratings, copy `star.p` and `album-star.p`.
 :::
 
 ## Resetting Tauon
@@ -43,7 +54,7 @@ With Tauon closed, delete `state.p` and `state.p.backup`, and optionally `tauon.
 
 ### Full reset
 
-With Tauon closed, delete everything in the data folder. All your Tauon data is lost unless you've backed it up.
+With Tauon closed, delete everything in the data folder (and on Linux, the config and state folders). All your Tauon data is lost unless you've backed it up.
 
 ## How play counts are tracked
 

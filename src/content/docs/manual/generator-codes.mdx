@@ -56,14 +56,23 @@ These take tracks from [network sources](/manual/network-sources/). In the edito
 | Code | Takes |
 | --- | --- |
 | `plex` | The Plex library |
+| `plexlib"ID"` | One Plex library |
+| `plexpl"ID"` | A Plex playlist |
 | `jelly` | The [Jellyfin](/manual/jellyfin/) library |
-| `jelly"ID"` | A Jellyfin playlist, by its ID |
-| `air` | The Airsonic library |
-| `tau` | The Tauon Satellite playlist |
+| `jellylib"ID"` | One Jellyfin library |
+| `jelly"ID"` | A Jellyfin playlist |
+| `jellyfav` / `jellyfavalb` | Jellyfin favourite tracks / albums |
+| `air` | The Subsonic library |
+| `airlib"ID"` | One Subsonic library |
+| `air"ID"` | A Subsonic playlist |
+| `airfav` / `airfavalb` | Subsonic favourite tracks / albums |
+| `tau"ID"` | A playlist from [another Tauon](/manual/network-sources/#another-tauon-on-your-network) |
 | `tpl"ID"` | A Tidal playlist |
-| `tfa` / `tft` | Tidal favourite albums / tracks |
+| `tft` / `tfa` | Tidal favourite tracks / albums |
 | `tar"ID"` | A Tidal artist |
 | `tmix"ID"` | A Tidal mix |
+
+The easiest way to get these is **Add Folder… › Remote server** in the main menu, which fills in the IDs for you. See [Network Sources](/manual/network-sources/#adding-music-from-a-server).
 
 ## Filters
 
@@ -86,6 +95,7 @@ These take tracks from [network sources](/manual/network-sources/). In the edito
 | CUE tracks | `cue` | Part of a CUE sheet |
 | Keep matching | `ff"text"` | Like `f`, but only keeps tracks already taken |
 | Exclude matching | `fx"text"` | Removes tracks that match |
+| Exclude artist | `ax"Artist Name"` | Removes tracks by that artist, matching the whole name, ignoring case. Featured and album artists count too. |
 | Comment | `com"bandcamp"` | Text in the comment |
 | Not in playlist | `px"Archive"` | Removes any track that's in that playlist |
 
