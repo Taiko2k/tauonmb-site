@@ -1,0 +1,63 @@
+---
+title: Add a Custom Image to a Theme
+description: Show your own picture in the corner of the track list
+prev: false
+next: false
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+A theme can show a picture in the bottom-right corner of the track list. The picture is defined in a small "deco" file that the theme points to.
+
+## Set it up
+
+<Steps>
+1. Make your own copy of a theme, as described in [Make your own theme](/manual/themes/#make-your-own-theme). Your copy is saved as a `.ttheme` file in the `theme` folder in Tauon's [data folder](/manual/app-data/).
+
+2. Put your picture in the same `theme` folder. A PNG with a transparent background works best, for example `mascot.png`.
+
+3. In the same folder, create a text file called `MyDeco.tdeco` with this content:
+
+   ```json
+   {
+     "name": "MyDeco",
+     "author": "Your name",
+     "images": [
+       {
+         "location": 1,
+         "file": "mascot.png",
+         "x-margin": 10,
+         "y-margin": 8,
+         "opacity": 110,
+         "logical-height": 320
+       }
+     ]
+   }
+   ```
+
+4. Open your `.ttheme` file in a text editor and add this line near the top:
+
+   ```
+   deco=MyDeco
+   ```
+
+   The name must match the `.tdeco` file name, without the extension.
+
+5. Select your theme in **Settings › Appearance › Theme**. If it's already selected, press `F10` to reload it.
+</Steps>
+
+## Options
+
+| Option | Description |
+| --- | --- |
+| `file` | The picture's file name, relative to the `.tdeco` file |
+| `x-margin`, `y-margin` | The gap between the picture and the bottom-right corner of the track list |
+| `opacity` | From `0` (invisible) to `255` (solid). Keep it low so the tracks stay readable. |
+| `logical-height` | The height the picture is drawn at. It scales with the interface. |
+| `location` | Leave this at `1`. It's the only position Tauon supports. |
+
+## Notes
+
+- A theme can have only one picture.
+- Tauon looks in subfolders of the `theme` folder too, so you can keep a theme, its deco and its picture together in a folder such as `theme/MyTheme/`.
+- To share your theme, share the `.ttheme` and `.tdeco` files along with the picture.
