@@ -1,0 +1,50 @@
+---
+title: Subsonic / Navidrome
+description: Connect Tauon to Navidrome, Gonic, Nextcloud Music or another Subsonic-compatible server
+---
+import { Steps } from '@astrojs/starlight/components';
+
+Tauon can play music from any Subsonic-compatible server, such as [Navidrome](https://www.navidrome.org/), [Gonic](https://github.com/sentriz/gonic) and [Nextcloud Music](https://github.com/owncloud/music).
+
+## Add your music
+
+<Steps>
+1. Make sure your server is set up, running and reachable from your computer.
+2. In Tauon, go to **Settings › Connect** and click the **Subsonic** tile. It covers all Subsonic-compatible servers.
+3. Fill in your account details and the server URL.
+4. For Nextcloud Music, turn on **Use plain text authentication**.
+5. Click **Test connectivity** to check that Tauon can connect.
+6. Click **Add music…** and choose **Everything**, **Pick library…**, **Pick playlist…**, **Favourite tracks** or **Favourite albums**.
+</Steps>
+
+The music goes into the current playlist if it's empty, otherwise into a new one. You can add more later from the main menu (the record icon in the top-left corner) with **Add Folder… › Remote server**.
+
+These playlists are [smart playlists](/manual/generators/) that fetch from the server. When music is added to your server, right-click the playlist's tab and choose **Regenerate** to update it. Server playlists also refresh each time Tauon starts. Turn this off with **Refresh at Startup** in the tab menu.
+
+## Favourites
+
+Loves and ratings sync both ways between Tauon and the server.
+
+## Playlists
+
+Playlists added with **Pick playlist…** stay linked to the server. Edits you make in Tauon are sent to the server, and changes made on the server are merged in when the playlist refreshes. To keep your edits local, turn off **Send Edits to Server** in the playlist's tab menu.
+
+To copy one of your own playlists to the server, right-click its tab and choose **Upload to Server**. Only tracks from that server are uploaded.
+
+## Options
+
+- **Use plain text authentication**: needed for Nextcloud Music.
+- **Allow local scrobbling**: turn off if your server already [scrobbles](/manual/scrobbling/) your plays, to avoid double scrobbles.
+- **Stream format**: **Original** plays files as they are. Choose a format to have the server convert tracks, then a **Stream bitrate**. Useful on slow connections.
+
+Streaming cache settings are in **Settings › Audio › Cache**:
+
+- **Use persistent network cache** keeps downloaded tracks between sessions, up to the **Cache size** you set.
+- **Wait for entire file** downloads each track fully before playing, instead of streaming it.
+
+To keep copies for offline use, [transcode](/manual/transcoding/) the albums (or a whole playlist with **Misc… › Transcode All**) and leave the results in the output folder. When a transcoded copy exists, Tauon plays it instead of downloading the track.
+
+:::caution[Limitations]
+- Only one Subsonic server is supported.
+- If you switch or reset the server, delete any playlists with tracks from it. To remove all network tracks, choose **Database… › Remove Network Tracks** from the main menu.
+:::

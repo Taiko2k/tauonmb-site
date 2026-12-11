@@ -2,6 +2,7 @@
 title: Remote Control
 description: Control Tauon with media keys, the command line, or over the network
 ---
+import { Steps } from '@astrojs/starlight/components';
 
 ## Media keys
 
@@ -53,8 +54,21 @@ Network control is not authenticated or encrypted. Only turn it on in a trusted 
 To allow control over the network, turn on **Settings › Connect › Sharing › Enable remote control**, then restart Tauon. This starts an HTTP API on port 7814, used by:
 
 - the [Tauon for iOS](/manual/tauon-for-ios/) app
-- [another Tauon](/manual/network-sources/#another-tauon-on-your-network) on your network
+- [another Tauon](#another-tauon-on-your-network) on your network
 - your own scripts. See the [Remote Control API](https://github.com/Taiko2k/Tauon/wiki/Remote-Control-API) wiki page.
+
+### Another Tauon on your network
+
+The **Tauon** tile in **Settings › Connect** lets you add playlists from another computer running Tauon, and stream music from it.
+
+<Steps>
+1. On the computer with the music, turn on **Settings › Connect › Sharing › Enable remote control**, then restart Tauon.
+2. Find that computer's IP address. On Linux, `ip a` shows it.
+3. On the other computer, click the **Tauon** tile and enter the IP address (just the address, no `http://` or port).
+4. Click **Add music…** and pick a playlist from the first computer.
+</Steps>
+
+This is read-only: you can play the music, but not manage the other computer's collection.
 
 ### Listen Along
 

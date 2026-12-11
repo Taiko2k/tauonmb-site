@@ -98,8 +98,8 @@ export default defineConfig({
 					{
 						label: 'Network Sources',
 						items: [
-							{ label: 'Plex', slug: 'manual/network-sources' },
-							{ label: 'Subsonic / Navidrome', link: '/manual/network-sources/#plex-and-subsonic-servers' },
+							{ label: 'Plex', slug: 'manual/plex' },
+							{ label: 'Subsonic / Navidrome', slug: 'manual/subsonic' },
 							{ label: 'Jellyfin', slug: 'manual/jellyfin' },
 						],
 					},
